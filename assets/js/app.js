@@ -8,7 +8,7 @@ const students = [
   { id: 'dev', name: 'Dev Shah', course: 'Music Production · Year 2', bio: 'Producer by night and curious learner the rest of the time.', offers: ['Music Production', 'Guitar', 'Audio Editing'], seeks: ['Video Editing', 'Brand Identity'], interests: ['Music', 'Film'], availability: 'Flexible', category: 'Creative', initials: 'DS', color: 'mint' }
 ];
 const defaultProfile = {
-  name: 'Alex Student', course: 'Undergraduate Student',
+  name: 'OMANSH ANEJA', course: 'Undergraduate Student',
   bio: 'Curious builder who enjoys design, music, and learning by doing.',
   offers: ['Frontend Development', 'Figma Basics', 'Presentation Design'],
   seeks: ['Photography', 'Public Speaking', 'Python'],
