@@ -38,3 +38,12 @@ This is a front-end-only academic prototype. Student profiles are fictional samp
 - `assets/css/style.css` — styling, responsive layouts, focus states, and motion preferences
 - `assets/js/app.js` — sample data, matching, search, requests, validation, and LocalStorage
 - `ARCHITECTURE.md` — architecture and data flow
+
+## Live demo
+The GitHub Pages deployment workflow is included in this repository. To publish the site, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. The workflow will then publish updates whenever changes are pushed to `main`.
+
+Once the first deployment succeeds, the site will be available at:
+https://omanshaneja2009-gif.github.io/KnowBridge/
+
+## Repository topics
+`student-project` · `skill-sharing` · `knowledge-sharing` · `html` · `css` · `javascript` · `frontend` · `university-project`
