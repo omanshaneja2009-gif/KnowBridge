@@ -1,36 +1,40 @@
-# KnowBridge
+# KnowBridge — SYN X
 
-A student skill-exchange platform that helps students connect, discover skills, and learn from each other through collaborative knowledge sharing.
+KnowBridge is a responsive, front-end student knowledge-sharing website built with HTML5, CSS3, and vanilla JavaScript. It helps students discover peers with complementary skills and initiate structured knowledge-exchange requests.
 
-## Features
+## Run the project
+1. Extract the ZIP folder.
+2. Open `index.html` in a modern browser, or open the folder in VS Code and use Live Server.
+3. Use the Discover, Requests, and My Profile sections to explore the demo.
 
-- Discover students based on the skills they can teach or want to learn
-- Search and filter skill listings
-- Save favourites
-- Send skill-exchange requests
-- Persist demo data in the browser using LocalStorage
+## Main features
+- Responsive single-page interface with Discover, Requests, and My Profile views.
+- Search by student name, course, skills, bio, and interests.
+- Filter by category and availability; sort by match score, name, or availability.
+- Save favourite profiles and view saved profiles only.
+- Transparent rule-based matching score with a factor-by-factor explanation.
+- Create, accept, decline, and cancel knowledge-exchange requests.
+- Profile editing with input validation and profile-completion indicator.
+- LocalStorage persistence for profile, favourites, and requests.
+- Browser Back/Forward support through URL hash navigation.
+- Accessible labels, live regions, keyboard focus indicators, and reduced-motion support.
 
-## Tech Stack
+## Matching algorithm
+The match score is calculated using a transparent weighted rule:
+- Base score: 10 points.
+- A skill the current user wants to learn that the other student offers: 35 points.
+- A skill the current user offers that the other student wants to learn: 35 points.
+- Shared interests: 5 points each, up to 15 points.
+- Same or flexible availability: 5 points.
+- Maximum score: 100 points.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser LocalStorage
+The score is a simple rule-based recommendation aid, not an AI prediction.
 
-## Project Structure
+## Demo limitations
+This is a front-end-only academic prototype. Student profiles are fictional sample data. Profile edits, favourites, and requests are saved only in the current browser using LocalStorage. Data is not shared or synchronized between students or devices. There is no backend, authentication, identity verification, or real messaging. Do not enter personal or sensitive information.
 
-```text
-KnowBridge/
-├── index.html
-├── README.md
-├── ARCHITECTURE.md
-└── assets/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── app.js
-```
-
-## Getting Started
-
-Open `index.html` in a modern browser. This is a frontend-only academic prototype; its demo data is stored locally in the browser.
+## Project structure
+- `index.html` — semantic page structure and forms
+- `assets/css/style.css` — styling, responsive layouts, focus states, and motion preferences
+- `assets/js/app.js` — sample data, matching, search, requests, validation, and LocalStorage
+- `ARCHITECTURE.md` — architecture and data flow
