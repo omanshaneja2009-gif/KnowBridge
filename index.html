@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1022">
+  <meta name="description" content="A student community for sharing knowledge, learning together, and building new connections.">
+  <title>KnowBridge | SYN X</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application sidebar">
+      <a class="brand" href="#discover"><span class="brand-mark">KB</span><span>Know<b>Bridge</b><small>BY SYN X</small></span></a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="discover" type="button" aria-current="page"><span>⌕</span>Discover</button>
+        <button class="nav-link" data-view="requests" type="button"><span>↗</span>Requests <i id="request-count">0</i></button>
+        <button class="nav-link" data-view="profile" type="button"><span>◉</span>My profile</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span>✦</span><h3>Knowledge grows<br>when it is shared.</h3><p>Share what you know. Learn from one another.</p><button type="button" data-view="discover">Explore knowledge <b>→</b></button></div><div class="user-row"><div class="avatar mint" id="user-initials">AM</div><span><b id="nav-name">Aarav Mehta</b><small>Student member</small></span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">KnowBridge <span>/</span> <b id="breadcrumb-view">Discover</b></div><div class="top-actions"><span class="demo-label"><i></i> Student demo</span><button class="reset-button" id="reset-demo" title="Reset local demo data" aria-label="Reset local demo data">↻</button></div></header>
+      <div class="content">
+        <section class="page-view active" id="view-discover" aria-label="Discover students" aria-current="page">
+          <div class="page-heading"><div><p class="eyebrow">YOUR CAMPUS, MORE CONNECTED</p><h1>Discover. Share. <span>Grow together.</span></h1><p class="subheading">Share what you know. Learn from others. Grow together.</p></div><span class="community-note"><i></i> Your community is growing</span></div>
+          <section class="hero-banner"><div class="hero-copy"><span class="hero-kicker">THE BEST THINGS ARE SHARED</span><h2>Knowledge grows<br>when we share it.</h2><p>Meet students who are curious about what you know and ready to share what they have learned.</p><button class="button button-white" id="find-match" type="button">Find a connection <b>→</b></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">K<span>↔</span>B</div><span class="float-tag tag-one">✎ &nbsp; DESIGN</span><span class="float-tag tag-two">⌘ &nbsp; CODE</span><span class="float-tag tag-three">♫ &nbsp; MUSIC</span><span class="spark spark-one">✦</span><span class="spark spark-two">✳</span></div></section>
+          <div class="stats-grid" id="dashboard-stats"></div>
+          <div class="section-heading"><div><h2>People to learn with</h2><p>Thoughtful matches, made for your next exchange.</p></div><button class="text-button" id="clear-filters" type="button">Clear filters <span>↗</span></button></div>
+          <form class="filter-bar" id="search-form"><label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Search skills, people, interests..." aria-label="Search skills, people, interests"></label><label class="select-field"><span class="sr-only">Category</span><select id="category-filter"><option value="all">All categories</option><option>Design</option><option>Technology</option><option>Creative</option><option>Business</option><option>Wellness</option></select></label><label class="select-field"><span class="sr-only">Availability</span><select id="availability-filter"><option value="all">Any availability</option><option>Weekdays</option><option>Weekends</option><option>Flexible</option></select></label><button class="button button-primary search-button" type="submit">Search</button></form>
+          <div class="results-row"><span id="results-count">0 students</span><div class="result-tools"><button class="saved-filter" id="favorites-toggle" type="button" aria-pressed="false">☆ Saved only</button><label class="sort-control">Sort<select id="sort-filter" aria-label="Sort students"><option value="match">Best match</option><option value="name">Name A–Z</option><option value="availability">Availability</option></select></label></div></div>
+          <div class="student-grid" id="student-list" aria-live="polite"></div>
+          <div class="empty-state" id="no-results" hidden><span>⌕</span><h3>No matches just yet</h3><p>Try another search or clear a filter to see more students.</p><button class="button button-light" id="empty-clear" type="button">Clear filters</button></div>
+          <footer class="page-footer"><span>Made for curious minds <b>♥</b></span><span>KnowBridge · A SYN X group project</span></footer>
+        </section>
+        <section class="page-view" id="view-requests" aria-label="Knowledge exchange requests">
+          <div class="page-heading compact"><div><p class="eyebrow">YOUR EXCHANGE ACTIVITY</p><h1>Requests <span>& connections.</span></h1><p class="subheading">Keep your learning momentum going.</p></div></div>
+          <div class="stats-grid request-stats"><article class="stat-card"><span class="stat-icon violet">↗</span><div><b id="request-total">0</b><small>Total requests</small></div></article><article class="stat-card"><span class="stat-icon green">✓</span><div><b id="accepted-total">0</b><small>Manage exchanges below</small></div></article></div>
+          <div class="request-tabs" role="tablist" aria-label="Filter requests"><button class="request-tab active" type="button" role="tab" aria-selected="true" data-request-filter="all">All requests</button><button class="request-tab" type="button" role="tab" aria-selected="false" data-request-filter="incoming">Incoming</button><button class="request-tab" type="button" role="tab" aria-selected="false" data-request-filter="outgoing">Outgoing</button></div>
+          <div class="request-list" id="request-list" aria-live="polite"></div><div class="empty-state" id="requests-empty" hidden><span>↗</span><h3>No requests here yet</h3><p>Find a student and start your first skill exchange.</p><button class="button button-primary" type="button" data-view="discover">Explore students</button></div>
+        </section>
+        <section class="page-view" id="view-profile" aria-label="Your student profile">
+          <div class="page-heading compact"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Your <span>profile.</span></h1><p class="subheading">A few details help the right students find you.</p></div></div>
+          <div class="profile-panel"><div class="profile-intro"><div class="avatar mint avatar-large" id="profile-initials">AM</div><div><h2 id="profile-name">Aarav Mehta</h2><p>Student member · Campus demo</p></div><span class="profile-available"><i></i> Ready to share knowledge</span></div><div class="completion-card"><div><b>Profile strength</b><span id="completion-label">0% complete</span></div><div class="progress-track"><span id="profile-progress"></span></div><small>A few more details can help students find a useful match.</small></div>
+            <form id="profile-form" novalidate><div class="form-grid"><label class="field"><span>Full name</span><input id="edit-name" maxlength="48" required><small class="field-error"></small></label><label class="field"><span>Course / area of study</span><input id="edit-course" maxlength="60" required><small class="field-error"></small></label><label class="field full"><span>Short intro</span><textarea id="edit-bio" rows="3" maxlength="180"></textarea><small class="field-hint">Keep it friendly and short.</small></label><label class="field full"><span>Skills you can teach <small>Separate with commas</small></span><input id="edit-offers" required><small class="field-error"></small></label><label class="field full"><span>Skills you want to learn <small>Separate with commas</small></span><input id="edit-seeks" required><small class="field-error"></small></label><label class="field"><span>Interests <small>Separate with commas</small></span><input id="edit-interests"></label><label class="field"><span>Availability</span><select id="edit-availability"><option>Flexible</option><option>Weekdays</option><option>Weekends</option></select></label></div><div class="form-actions"><p>Saved in this browser only.</p><button class="button button-primary" type="submit">Save profile <b>→</b></button></div></form>
+          </div>
+          <p class="demo-limit">Demo note: this profile is a local sample persona. It is not a verified account.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-dialog-title"><form id="request-form" novalidate><button class="dialog-close" type="button" id="close-request" aria-label="Close">×</button><p class="eyebrow">START A KNOWLEDGE EXCHANGE</p><h2 id="request-dialog-title">Send a knowledge exchange request</h2><p class="dialog-person" id="dialog-person"></p><input type="hidden" id="request-target"><label class="field"><span>What would you like to learn?</span><select id="learn-skill" required></select><small class="field-error"></small></label><label class="field"><span>What knowledge can you share?</span><select id="offer-skill" required></select><small class="field-error"></small></label><label class="field"><span>Add a note <small>Optional</small></span><textarea id="request-note" rows="3" maxlength="240" placeholder="Hi! I'd love to learn about this and share what I know."></textarea></label><p class="dialog-hint">Your request will appear in your demo dashboard.</p><button class="button button-primary dialog-submit" type="submit">Send request <b>→</b></button></form></dialog>
+  <dialog class="match-dialog" id="match-dialog" aria-labelledby="match-dialog-title"><button class="dialog-close" type="button" id="close-match" aria-label="Close">×</button><p class="eyebrow">MATCH BREAKDOWN</p><h2 id="match-dialog-title">Why this is a good match</h2><div id="match-explanation"></div></dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
